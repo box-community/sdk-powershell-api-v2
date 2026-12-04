@@ -1,8 +1,10 @@
 ﻿## If you use a proxy, define it here (ie 'http://server.domain.tld:port')
 #$PSDefaultParameterValues = @{'Invoke-RestMethod:Proxy' = 'http://server.domain.tld:1234'}
 
-#set TLS version to 1.2
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+# Add TLS 1.2 to the enabled protocols without removing TLS 1.3. 0 is SystemDefault, which lets the OS choose.
+if ([Net.ServicePointManager]::SecurityProtocol -ne 0) {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+}
 
 # Group Functions
 function New-BoxGroup($token, $name)
